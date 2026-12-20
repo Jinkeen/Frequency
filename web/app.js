@@ -1,5 +1,5 @@
-import {groupDiscussion,createPinchTracker,rehearsalFrames} from './tree.js';
-import {drawMatrix,timestamp} from './matrix.js';
+import {groupDiscussion,createPinchTracker,rehearsalFrames,catchUp,briefLine} from './tree.js';
+import {drawMatrix,timestamp,topicColor} from './matrix.js';
 import {startLocalCapture} from './capture.js';
 import {setupStage} from './stage.js';
 
@@ -25,7 +25,10 @@ function recordCue(at,simulated=false) {
   temporary(simulated?'示例捏合 · 提示新问题':'已收到新问题提示');
   render();
 }
-function selectPoint(id) {historyId=id;render();}
+function selectPoint(id) {
+  historyId=id;render();
+  $('review').scrollIntoView({block:'nearest'});
+}
 function spokenTitle(point) {
   if(!point) return '';
   if(point.title.length<=6 && point.text.length>point.title.length+6) {
@@ -34,14 +37,42 @@ function spokenTitle(point) {
   }
   return point.title;
 }
+function renderCatchUp(model) {
+  const {earlier,context,returning}=catchUp(model);
+  $('current-summary').textContent=briefLine(model.latest);
+  $('context').hidden=!context || Boolean(historyId);
+  $('context-label').textContent=returning?'上次提到':'上一句';
+  $('context-line').textContent=briefLine(context);
+  $('review').hidden=!historyId;
+  $('recent').hidden=Boolean(historyId) || !earlier.length;
+  const list=$('recent-list');
+  // Reuse the list across consecutive utterances so a reader keeps their place.
+  const key=JSON.stringify(earlier.map(p=>[p.id,p.topicId,p.topicTitle]));
+  if(list.dataset.key===key) return;
+  const colors=new Map(model.topics.map(t=>[t.id,topicColor(t.index)]));
+  const previousTop=list.scrollTop;
+  const items=earlier.map(point=>{
+    const entry=document.createElement('li'),heading=document.createElement('h3');
+    const label=document.createElement('span'),when=document.createElement('time');
+    entry.style.setProperty('--ink',colors.get(point.topicId));
+    label.textContent=point.topicTitle;when.textContent=timestamp(point.at);
+    heading.append(label,when);
+    const line=document.createElement('p');
+    line.textContent=briefLine(point);
+    entry.append(heading,line);
+    return entry;
+  });
+  list.replaceChildren(...items);list.dataset.key=key;
+  list.scrollTop=previousTop;
+  $('recent-more').textContent=items.length>2?'共 '+items.length+' 项，向下滚动查看':'';
+}
 function render() {
   const model=groupDiscussion(events,agenda);
   const selected=model.points.find(p=>p.id===historyId) ?? model.latest;
   $('meta').textContent=model.points.length?model.topics.length+' 个议题 · '+model.points.length+' 段发言':'';
   $('current-title').textContent=model.current?.title ?? '等待第一个问题';
   $('current-label').textContent=phase==='ended'?'最后讨论的议题':'当前议题';
-  $('current-summary').textContent=historyId?spokenTitle(model.latest):model.current?
-    '本议题 '+model.current.points.length+' 段发言 · 首次 '+timestamp(model.current.points[0].at):'';
+  renderCatchUp(model);
   $('live-time').textContent=model.latest?timestamp(model.latest.at):'';
   $('cue-status').hidden=!(model.pending && ['sample','listening','finishing'].includes(phase));
   $('cue-status').textContent='已提示新问题，等待对应发言';
@@ -117,7 +148,7 @@ $('listen').onclick=()=>{
   phase='finishing';controls();clearTimers();stopAudio();
 };
 $('sample').onclick=()=>void start(true);
-$('follow').onclick=()=>{historyId=null;lastId=null;render();};
+$('follow').onclick=()=>{historyId=null;lastId=null;render();$('recent-list').scrollTop=0;$('insights').scrollTop=0;};
 $('save-agenda').onclick=()=>{
   nextAgenda=[...new Set($('agenda-input').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean))];
   $('agenda').open=false;status(nextAgenda.length?'下次听讲将使用 '+nextAgenda.length+' 个议题':'下次听讲将自动识别议题');

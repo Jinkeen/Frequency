@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {groupDiscussion,createPinchTracker,rehearsalFrames} from './web/tree.js';
+import {groupDiscussion,createPinchTracker,rehearsalFrames,catchUp,briefLine} from './web/tree.js';
 const point=(id,at,end,title,relation='detail')=>({kind:'point',id,at,end,title,text:title,relation});
 const cue=at=>({kind:'topic',at});
 const points=[point('a',100,280,'预约入口为什么难找？','main'),point('b',320,510,'先读访问记录'),
@@ -10,6 +10,21 @@ const result=groupDiscussion([cue(900),points[4],cue(700),points[0],points[1],po
 assert.deepEqual(result.topics.map(t=>t.title),agenda);
 assert.deepEqual(result.points.map(p=>[p.id,p.signaled]),[['a',false],['b',false],['c',true],['d',true],['e',false]]);
 assert.equal(result.latest.topicTitle,'预约入口');
+assert.deepEqual(catchUp(groupDiscussion([])).earlier,[]);
+assert.equal(catchUp(groupDiscussion([points[0]])).context,null);
+const firstTopic=catchUp(groupDiscussion(points.slice(0,2),agenda));
+assert.equal(firstTopic.context.id,'a');
+assert.equal(firstTopic.returning,false);
+assert.equal(catchUp(result).returning,true);
+assert.equal(catchUp(result).context.id,'b');
+assert.deepEqual(catchUp(result).earlier.map(p=>p.id),['d','c']);
+assert.equal(briefLine(undefined),'');
+const proposal={title:'把按钮放在首页',text:'我们刚才讨论了好几轮，有人提出明天就把按钮放在首页，但这只是建议，大家还没决定。'};
+assert.equal(briefLine(proposal),proposal.text);
+const more=groupDiscussion([...points,point('f',1700,1810,'明天核对按钮位置')],agenda);
+assert.equal(catchUp(more).context.id,'e');
+assert.equal(catchUp(more).returning,false);
+assert.equal(catchUp(more).earlier.length,2);
 assert.equal(groupDiscussion([cue(100)],[]).topics.length,0);
 assert.equal(groupDiscussion([...points,cue(2000)],agenda).pending,true);
 const noAgenda=groupDiscussion([points[0],points[1],cue(600),points[2]]);

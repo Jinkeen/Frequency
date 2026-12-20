@@ -11,7 +11,6 @@ main{max-width:1550px;margin:auto;padding:clamp(20px,3.5vw,50px) clamp(16px,5vw,
 .axis{position:sticky;top:0;z-index:3;min-height:32px;font-variant-numeric:tabular-nums}.axis-head,.scale{font-size:10px;color:var(--muted);background:#f1f4ef}.scale,.track{position:relative}.scale span{position:absolute;top:9px;transform:translateX(-50%);font-family:Consolas,monospace}.track{background-image:linear-gradient(to right,#e6eae5 1px,transparent 1px);background-size:var(--tick-width) 100%;background-position:var(--pad) 0}.track:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dotted #c9d6cf}.dot{position:absolute;display:grid;place-items:center;width:25px;height:25px;transform:translate(-50%,-50%);padding:0;border:0;background:transparent;border-radius:50%}.dot:before{content:"";width:11px;height:11px;background:var(--ink);border-radius:50%}.dot.signaled:before{outline:2px solid var(--ink);outline-offset:2px}.dot[aria-pressed=true]{box-shadow:0 0 0 1px #304943;background:#d9e6df55}.dot:hover:before{filter:brightness(.75)}footer{min-height:38px;gap:8px;justify-content:space-between;margin-top:auto;padding:9px 16px;border-top:1px solid var(--line);font-size:11px}#engine{white-space:nowrap}
 .current,.excerpt{padding:22px}.current{grid-column:2;grid-row:1;background:#e6f2e9;border-color:#c1d8ca}.excerpt{grid-column:2;grid-row:2}.section-label{gap:6px;color:#41675a;font-weight:600}.section-label time{margin-left:auto;font-family:Consolas,monospace;font-weight:400}.pulse{width:8px;height:8px;border-radius:50%;background:#2f7f64}.current h2{margin:13px 0 5px;font-size:clamp(21px,2.1vw,34px);line-height:1.32;letter-spacing:-.04em}.current p,.excerpt blockquote,.camera p{color:var(--muted);font-size:14px;line-height:1.65}.excerpt h3{margin:13px 0 8px;line-height:1.4;font-size:19px}.excerpt blockquote{border-left:2px solid #bbcfc2;padding-left:10px}#cue-status{margin-top:11px;color:var(--teal);font-size:12px}#follow{margin-top:14px;font-size:12px;color:var(--teal)}.camera{display:flex;align-items:center;gap:12px;max-width:500px;margin-top:14px}.view{width:100px;flex:none;overflow:hidden;border-radius:6px;background:#35483e}.view video{width:100%;display:block;transform:scaleX(-1)}.camera strong{font-size:12px}.camera p{font-size:11px}
 #insights{min-width:0;container-type:inline-size}
-.rail-title{font-size:25px;line-height:1.2;letter-spacing:-.05em;margin:4px 0 0}
 @container(max-width:800px){#scroll{--label-width:clamp(90px,26cqw,150px)}.layout{display:flex;flex-direction:column;gap:10px}.current{order:-1;position:sticky;top:0;z-index:4;padding:12px 16px}.current h2{font-size:20px;margin:4px 0}.current p{font-size:12px}.heading{margin-bottom:12px}.chart-head{padding:12px 13px 4px}.chart h2{font-size:17px}.legend{padding:7px 13px 12px;font-size:11px}.excerpt{padding:14px 16px}.excerpt h3{font-size:17px;margin-top:8px}.matrix-row{min-height:49px}.axis{min-height:29px}#scroll{min-height:148px;max-height:42vh}.row-head,.axis-head{padding:7px;gap:5px}.row-head{font-size:12px}.row-head i{flex-basis:6px;height:6px}.heading h1{font-size:27px}.editor{z-index:6}.section-label{font-size:11px}}
 @media(max-width:800px){header{height:54px;padding:0 12px}.brand{font-size:16px;gap:4px}.logo{transform:scale(.8);transform-origin:left center;width:21px}nav{gap:4px}nav button{padding:7px;font-size:12px}main{padding:13px 12px}}
 html[data-view=panel] #meeting-desk{max-width:100%;padding:12px}
@@ -44,3 +43,44 @@ html[data-view=desk] #insights{overflow:visible}
 @media(max-width:380px){#meta{font-size:10px}#scroll{max-height:38vh}.dot:before{width:9px;height:9px}}
 .dot[aria-pressed=true]{border-radius:5px;box-shadow:inset 0 0 0 1px #b3c6bd;background:#dce9e180}
 .excerpt blockquote.standalone{margin-top:12px;padding:0;border:0;font-size:17px;line-height:1.55;color:#233831}
+
+/* Keep the live sentence and recent context above the optional transcript navigator. */
+#insights .heading{align-items:center;margin:0 2px 8px}
+#insights .layout{display:flex;flex-direction:column;gap:9px}
+.current,.excerpt,#recent{overflow-wrap:anywhere}
+.current{padding:12px 14px}
+.current h2,#current-summary,#context,#recent-list p{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:balance
+}
+.current h2{font-size:20px;line-height:1.3;margin:4px 0}
+#current-summary{font-size:15px;line-height:1.5;color:#193f35}
+#context{margin-top:8px;border-top:1px solid #c9ded2;padding-top:6px;color:#44655a;font-size:13px;line-height:1.5}
+#context strong{margin-right:7px;font-size:11px;color:#285d4e}
+#recent{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:13px}
+#recent .section-label{justify-content:space-between;padding:10px 14px 0}
+#recent-heading{font-size:12px;font-weight:600;color:#456259}
+#recent-more{font-size:11px;color:var(--muted);font-weight:400}
+#recent-list{padding:0 14px;list-style:none;margin:0;max-height:170px;overflow:auto;scrollbar-width:thin;scrollbar-color:#b3c1b9 transparent}
+#recent-list li{padding:8px 0 9px}
+#recent-list li+li{border-top:1px solid #e3e8e3}
+#recent-list h3{display:flex;gap:7px;align-items:center;font-size:15px;font-weight:650;line-height:21px}
+#recent-list h3:before{content:"";border-radius:50%;background:var(--ink);flex:0 0 8px;height:8px}
+#recent-list h3 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#recent-list time{font:12px Consolas,monospace;margin-left:auto;color:var(--muted)}
+#recent-list p{font-size:14px;color:#374d48;line-height:21px;margin-top:3px}
+.chart-head{padding:9px 13px 0}
+.chart-head h2{font-size:15px}
+.legend{padding:6px 13px 9px}
+.chart footer{padding:7px 12px;min-height:32px}
+#scroll{--label-width:clamp(103px,28cqw,150px);min-height:110px;max-height:clamp(170px,calc(100dvh - 510px),360px)}
+#review blockquote{max-height:24vh;overflow:auto}
+@media(max-height:760px){
+  #insights .layout{gap:7px}
+  .current{padding:9px 12px}
+  .current h2{font-size:18px;margin:2px 0}
+  #current-summary{font-size:14px}
+  #context{margin-top:6px;padding-top:4px}
+  #recent-list li{padding:6px 0}
+  #recent-list p{margin-top:2px;font-size:13px;line-height:19px}
+  #recent-list{max-height:148px}
+}

@@ -20,13 +20,23 @@
   </div>
   <div class="stage-caption"><span id="source-status" role="status">当前为示例文档</span><span>向观众展示此布局时，在会议软件中共享本标签页。</span></div>
 </section>
-<aside id="insights" aria-label="讨论脉络"><div class="heading"><div><div id="mode">试讲录音 · 结果预览</div><h2 class="rail-title">讨论脉络</h2></div><span id="meta"></span></div>
-<div class="layout"><section class="chart" aria-label="讨论时间点阵"><div class="chart-head"><h2>议题点阵</h2>
+<aside id="insights" aria-label="讨论脉络"><div class="heading"><div id="mode">试讲录音 · 结果预览</div><span id="meta"></span></div>
+<div class="layout">
+<section class="current" aria-label="当前议题">
+  <div class="section-label"><i class="pulse"></i><span id="current-label">当前议题</span><time id="live-time"></time></div>
+  <h2 id="current-title">等待第一个问题</h2><p id="current-summary"></p>
+  <p id="context" hidden><strong id="context-label"></strong><span id="context-line"></span></p>
+  <div id="cue-status" hidden role="status"></div>
+</section>
+<section id="recent" aria-labelledby="recent-heading" hidden>
+  <div class="section-label"><h2 id="recent-heading">之前聊过</h2><span id="recent-more"></span></div>
+  <ol id="recent-list" aria-label="其他议题，最近讨论的排在前面"></ol>
+</section>
+<section class="excerpt" id="review" hidden><div class="section-label"><span id="focus-label">正在回看</span><time id="when"></time></div><h3 id="title"></h3><blockquote id="quote"></blockquote><button id="follow" hidden>回到现场 ↗</button></section>
+<section class="chart" aria-label="讨论时间点阵"><div class="chart-head"><h2>议题点阵</h2>
 <details id="agenda"><summary>议题清单</summary><div class="editor"><label for="agenda-input">本次听讲的议题，每行一条</label><textarea id="agenda-input" rows="5" placeholder="预约入口&#10;取消通知"></textarea><button id="save-agenda">应用到下次听讲</button></div></details></div>
 <div class="legend"><span><i class="key plain"></i>一段发言</span><span><i class="key ring"></i>讲者提示新问题</span></div>
 <div id="scroll" tabindex="0" aria-label="按时间查看各议题的发言"><div id="matrix"></div><div id="empty" hidden>听到第一段发言后，这里会出现议题。</div></div>
 <footer><span id="status" role="status">选择一个点，查看当时的原话</span><span id="engine"></span></footer></section>
-<section class="current" aria-label="当前议题"><div class="section-label"><i class="pulse"></i><span id="current-label">当前议题</span><time id="live-time"></time></div><h2 id="current-title">等待第一个问题</h2><p id="current-summary"></p><div id="cue-status" hidden role="status"></div></section>
-<section class="excerpt"><div class="section-label"><span id="focus-label">最新发言</span><time id="when"></time></div><h3 id="title"></h3><blockquote id="quote"></blockquote><button id="follow" hidden>回到现场 ↗</button></section>
 </div><div class="camera" id="camera" hidden><div class="view"><video muted playsinline></video></div><div><strong id="camera-status" role="status">正在开启摄像头</strong><p>肩前原地捏合再松开，提示当前或接下来要讨论的新问题。</p></div></div>
 </aside></main><script type="module" src="app.js"></script></body></html>

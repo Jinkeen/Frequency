@@ -63,6 +63,24 @@ export function groupDiscussion(events, agenda = []) {
   return {topics,points:items,current,latest:items.at(-1),pending:cueIndex<cues.length};
 }
 
+// The point timestamps, not the arrival order of recognition results, set the order.
+export function catchUp({topics,points,current,latest}) {
+  const earlier=topics.filter(t=>t!==current).map(t=>t.points.at(-1)).sort((a,b)=>b.at-a.at);
+  const prior=current?.points.at(-2);
+  const returning=Boolean(prior && prior!==points.at(-2));
+  const context=prior && prior.text!==latest.text ? prior : null;
+  return {earlier,context,returning};
+}
+
+export function briefLine(point) {
+  if(!point) return '';
+  const text=point.text.trim(), title=point.title.trim();
+  if(text.length<=34 || title.length<6 || title===point.topicTitle) return text;
+  // Avoid turning tentative or negative speech into a positive conclusion.
+  const qualifiers=text.match(/暂时|暂未|可能|建议|考虑|试试|还没|尚未|是否|能否|不|未|没|[?？]/g) ?? [];
+  return qualifiers.every(word=>title.includes(word)) ? title : text;
+}
+
 export function createPinchTracker() {
   let hold=null, previous=0, armed=false, openSince=null;
   function reset() {hold=null;armed=false;openSince=null;}

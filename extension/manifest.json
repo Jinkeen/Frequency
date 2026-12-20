@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "枝序 · 议题点阵",
-  "description": "在会议旁查看当前议题、发言点阵和讲者提示的新问题。",
-  "version": "0.2.0",
+  "description": "在会议旁直接查看当前发言、之前的议题和讨论进展，按需从点阵回看原话。",
+  "version": "0.3.0",
   "minimum_chrome_version": "116",
   "permissions": ["sidePanel"],
   "host_permissions": ["http://127.0.0.1/*"],

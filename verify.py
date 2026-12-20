@@ -87,7 +87,25 @@ def check_layout(page):
     assert page.locator('#choose-source').is_enabled()
     print('Desktop split, compact layout, focus mode, isolated tab capture pixels and stream release passed.')
 
+def check_recap(view):
+    assert view.locator('#review').is_hidden()
+    assert view.locator('#current-title').inner_text()=='预约入口'
+    assert '还没有定' in view.locator('#current-summary').inner_text()
+    assert view.locator('#context-label').inner_text()=='上次提到'
+    assert '访问记录' in view.locator('#context-line').inner_text()
+    assert view.locator('#recent-list h3 span').all_text_contents()==['改期后旧链接','取消预约通知']
+    lines=view.locator('#recent-list p').all_text_contents()
+    assert '时间' in lines[0] and '通知权限' in lines[1],lines
+    assert view.locator('#recent-list').evaluate("""e=>e.scrollHeight<=e.clientHeight+1 &&
+        e.getBoundingClientRect().bottom<=innerHeight && e.scrollWidth<=e.clientWidth""")
+
 def record(page, replies, refresh):
+    page.locator('.dot').first.wait_for()
+    for w,h in [(1024,720),(1280,720),(1366,768),(1440,810)]:
+        page.set_viewport_size({'width':w,'height':h})
+        check_recap(page)
+    page.screenshot(path=str(root/'共享布局.png'))
+    page.set_viewport_size({'width':1280,'height':800})
     page.click('#sample')
     page.locator('#mode').get_by_text('走查试讲 · 实时生成').wait_for()
     encoder = subprocess.Popen([shutil.which('ffmpeg'),'-hide_banner','-loglevel','error','-y',
@@ -98,23 +116,21 @@ def record(page, replies, refresh):
     frame = 0
     reviewed = False
     returned = False
-    focused = False
-    expanded = False
+    seen = set()
     try:
         while time.monotonic()-start < 160:
             count = page.locator('.dot').count()
-            if count>=1 and not focused:
-                page.click('#focus-share')
-                focused = True
-            if count>=2 and focused and not expanded:
-                assert page.locator('#insights').is_hidden()
-                page.click('#focus-share')
-                expanded = True
-            if count>=3 and not reviewed:
+            if count in (2,5,7) and count not in seen:
+                assert page.locator('#review').is_hidden()
+                assert page.locator('#recent-list li').count()=={2:0,5:1,7:2}[count]
+                if count==2:
+                    assert page.locator('#context').is_visible()
+                seen.add(count)
+            if count>=7 and not reviewed:
                 page.locator('.dot').first.click()
                 original = page.locator('#quote').inner_text()
                 reviewed = True
-            if count>=5 and reviewed and not returned:
+            if count>=8 and reviewed and not returned:
                 assert page.locator('#quote').inner_text()==original
                 assert page.locator('#current-title').inner_text()!='预约入口'
                 page.locator('#follow').click()
@@ -133,7 +149,8 @@ def record(page, replies, refresh):
     finally:
         encoder.stdin.close()
         assert encoder.wait()==0
-    assert returned and expanded, (page.locator('#status').text_content(), page.locator('#meta').text_content())
+    assert returned and seen=={2,5,7}, (seen,page.locator('#status').text_content(), page.locator('#meta').text_content())
+    check_recap(page)
     result = []
     dots = sorted(page.locator('.dot').all(),key=lambda dot:float(dot.get_attribute('data-at')))
     assert len(dots)==len(replies)
@@ -179,7 +196,19 @@ with sync_playwright() as api:
             view=page.frame_locator('#workspace')
             view.locator('.dot').first.wait_for()
             assert view.locator('#share-stage').is_hidden()
-            page.screenshot(path=str(root/'侧栏预览.png'))
+            for width in (322,380):
+                page.set_viewport_size({'width':width,'height':800})
+                check_recap(view)
+            # The cross-origin frame can have layout before its paint is composited.
+            page.bring_to_front()
+            for _ in range(8):
+                view.locator('#insights').evaluate("""() => new Promise(resolve =>
+                    requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))""")
+                snapshot=page.screenshot()
+                if len(snapshot)>10000:
+                    break
+            assert len(snapshot)>10000, 'Side panel did not paint'
+            (root/'侧栏预览.png').write_bytes(snapshot)
             check_devices(view)
             # The toolbar action is outside the test page. Exercise the native opening API
             # under a real click and verify Chromium creates a separate side panel target.

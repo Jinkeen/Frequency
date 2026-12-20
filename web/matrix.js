@@ -1,4 +1,5 @@
 const palette=['#307c70','#94702e','#7862a0','#477ba5','#a25a66','#518348'];
+export function topicColor(index) {return palette[index%palette.length];}
 export function timestamp(ms) {
   const seconds=Math.max(0,Math.floor(ms/1000));
   return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
@@ -35,7 +36,7 @@ export function drawMatrix(model, selected, onSelect, followNew) {
   let focusedDot, latestDot;
   for(const topic of model.topics) {
     const row=element('div','matrix-row');
-    row.style.setProperty('--ink',palette[topic.index%palette.length]);
+    row.style.setProperty('--ink',topicColor(topic.index));
     const button=element('button','row-head'+(topic===model.current?' active':''));
     button.dataset.key=topic.id;button.title=topic.title;button.setAttribute('aria-label','查看议题 '+topic.title);
     button.append(element('i',''),element('span','',topic.title));
