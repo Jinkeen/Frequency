@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>枝序 · 议题点阵</title><link rel="icon" href="data:,"><link rel="stylesheet" href="canvas.css"></head>
+<body><header><div class="brand"><i class="logo" aria-hidden="true"><b></b><b></b><b></b></i>枝序</div>
+<nav aria-label="听讲控制"><button id="gesture" aria-pressed="false">开启手势</button><button id="sample">播放试讲</button><button id="listen" class="primary">开始听讲</button></nav></header>
+<main id="meeting-desk">
+<section id="share-stage" aria-label="共享内容" hidden>
+  <div class="stage-toolbar"><h1>共享内容</h1><div class="stage-actions"><button id="choose-source">选择共享源</button><button id="focus-share" aria-controls="insights" aria-expanded="true">收起点阵</button></div></div>
+  <div class="stage-surface">
+    <article id="sample-document" aria-label="走查试讲的示例文档">
+      <div class="doc-type">试讲示例文档</div>
+      <h2>预约流程走查</h2>
+      <dl>
+        <dt>预约入口</dt><dd>先看入口的访问记录，再决定要不要移动按钮。</dd>
+        <dt>取消预约通知</dt><dd>站内消息容易错过，增加短信提醒前需要核对通知权限。</dd>
+        <dt>改期后的旧链接</dt><dd>检查旧链接是否仍然指向原来的时间。</dd>
+      </dl>
+    </article>
+    <p id="source-empty" hidden>选择要展示的标签页、PPT 窗口或屏幕。</p>
+    <video id="shared-video" aria-label="所选共享源的本机预览" autoplay playsinline muted hidden></video>
+  </div>
+  <div class="stage-caption"><span id="source-status" role="status">当前为示例文档</span><span>向观众展示此布局时，在会议软件中共享本标签页。</span></div>
+</section>
+<aside id="insights" aria-label="讨论脉络"><div class="heading"><div><div id="mode">试讲录音 · 结果预览</div><h2 class="rail-title">讨论脉络</h2></div><span id="meta"></span></div>
+<div class="layout"><section class="chart" aria-label="讨论时间点阵"><div class="chart-head"><h2>议题点阵</h2>
+<details id="agenda"><summary>议题清单</summary><div class="editor"><label for="agenda-input">本次听讲的议题，每行一条</label><textarea id="agenda-input" rows="5" placeholder="预约入口&#10;取消通知"></textarea><button id="save-agenda">应用到下次听讲</button></div></details></div>
+<div class="legend"><span><i class="key plain"></i>一段发言</span><span><i class="key ring"></i>讲者提示新问题</span></div>
+<div id="scroll" tabindex="0" aria-label="按时间查看各议题的发言"><div id="matrix"></div><div id="empty" hidden>听到第一段发言后，这里会出现议题。</div></div>
+<footer><span id="status" role="status">选择一个点，查看当时的原话</span><span id="engine"></span></footer></section>
+<section class="current" aria-label="当前议题"><div class="section-label"><i class="pulse"></i><span id="current-label">当前议题</span><time id="live-time"></time></div><h2 id="current-title">等待第一个问题</h2><p id="current-summary"></p><div id="cue-status" hidden role="status"></div></section>
+<section class="excerpt"><div class="section-label"><span id="focus-label">最新发言</span><time id="when"></time></div><h3 id="title"></h3><blockquote id="quote"></blockquote><button id="follow" hidden>回到现场 ↗</button></section>
+</div><div class="camera" id="camera" hidden><div class="view"><video muted playsinline></video></div><div><strong id="camera-status" role="status">正在开启摄像头</strong><p>肩前原地捏合再松开，提示当前或接下来要讨论的新问题。</p></div></div>
+</aside></main><script type="module" src="app.js"></script></body></html>

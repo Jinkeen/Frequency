@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "枝序 · 议题点阵",
+  "description": "在会议旁查看当前议题、发言点阵和讲者提示的新问题。",
+  "version": "0.2.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "side_panel": {"default_path":"panel.html"},
+  "action":{"default_title":"在会议旁打开枝序"},
+  "background":{"service_worker":"launch.js"}
+}

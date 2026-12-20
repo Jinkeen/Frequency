@@ -1,0 +1,100 @@
+[
+  {
+    "title": "预约入口难找",
+    "relation": "main",
+    "engine": "qwen",
+    "id": "p1",
+    "kind": "point",
+    "text": "预约入口为什么难找？",
+    "at": 1176,
+    "end": 2726
+  },
+  {
+    "title": "有些人翻过首页才找到预约按钮",
+    "relation": "detail",
+    "engine": "extract",
+    "id": "p2",
+    "kind": "point",
+    "text": "有些人翻过首页才找到预约按钮。",
+    "at": 4768,
+    "end": 7918
+  },
+  {
+    "title": "先看入口的访问记录，再决定要不要移动按钮",
+    "relation": "detail",
+    "engine": "extract",
+    "id": "p3",
+    "kind": "point",
+    "text": "先看入口的访问记录，再决定要不要移动按钮。",
+    "at": 10012,
+    "end": 14042
+  },
+  {
+    "at": 15577.75,
+    "kind": "topic"
+  },
+  {
+    "title": "取消预约后怎么通知用户",
+    "relation": "detail",
+    "engine": "qwen",
+    "id": "p4",
+    "kind": "point",
+    "text": "取消预约后怎么通知用户？",
+    "at": 16132,
+    "end": 18242
+  },
+  {
+    "title": "站内消息容易错过",
+    "relation": "detail",
+    "engine": "qwen",
+    "id": "p5",
+    "kind": "point",
+    "text": "目前只有站内消息，用户容易错过。",
+    "at": 20332,
+    "end": 23452
+  },
+  {
+    "title": "增加短信提醒",
+    "relation": "detail",
+    "engine": "qwen",
+    "id": "p6",
+    "kind": "point",
+    "text": "可以试试增加短信提醒，先核对通知权限。",
+    "at": 25472,
+    "end": 29442
+  },
+  {
+    "title": "改期以后旧链接还能用吗？",
+    "relation": "detail",
+    "engine": "qwen",
+    "id": "p7",
+    "kind": "point",
+    "text": "改期以后旧链接还能用吗？",
+    "at": 31532,
+    "end": 33532
+  },
+  {
+    "at": 32325.0,
+    "kind": "topic"
+  },
+  {
+    "title": "旧链接会不会仍然指向原来的时间",
+    "relation": "detail",
+    "engine": "qwen",
+    "id": "p8",
+    "kind": "point",
+    "text": "我们要查一下旧链接会不会仍然指向原来的时间。",
+    "at": 35620,
+    "end": 39980
+  },
+  {
+    "title": "还没有定",
+    "relation": "detail",
+    "engine": "extract",
+    "id": "p9",
+    "kind": "point",
+    "text": "回到预约入口这个按钮要不要移动，还没有定。",
+    "at": 42084,
+    "end": 45894
+  }
+]

@@ -1,0 +1,8 @@
+MediaPipe Tasks Vision, version 0.10.32, Google and MediaPipe contributors.
+Distributed under Apache License 2.0. See LICENSE.txt.
+
+Bundled runtime and SIMD WebAssembly, unmodified:
+https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.32.tgz
+
+Hand Landmarker, float16, model bundle version 1, provided by Google:
+https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
